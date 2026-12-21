@@ -2,6 +2,8 @@
 
 `go` CLI commands, module management, build/test/debug tools for Golang projects in VS Code — a free companion to the base [Go extension](https://marketplace.visualstudio.com/items?itemName=golang.go).
 
+**Install:** [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=danisss9.go-cli-plus) · [Open VSX](https://open-vsx.org/extension/danisss9/go-cli-plus)
+
 ## Features
 
 All commands are available from the Command Palette under **Go CLI Plus** and bound to the `Ctrl+Shift+G` chord (`Cmd+Shift+G` on macOS).
