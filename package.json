@@ -1,7 +1,7 @@
 {
   "name": "go-cli-plus",
   "displayName": "Go CLI Plus",
-  "description": "go CLI commands, module management, build/test/debug tools for Golang projects in VS Code — a free companion to the base Go extension",
+  "description": "The VS Code extension that supercharges Go development",
   "icon": "assets/icon.png",
   "repository": "https://github.com/danisss9/GoCliPlus",
   "publisher": "danisss9",
