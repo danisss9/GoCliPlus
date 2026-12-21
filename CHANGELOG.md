@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **AI Auto-fix**: "✦ Fix" buttons in the Build Errors webview open GitHub Copilot Chat or Claude Code with a ready-made fix prompt. Per-error and per-file ("fix all") modes. Configurable via `goCliPlus.ai.provider` and `goCliPlus.ai.autoFixEnabled`.
 - **New keybindings**: `Ctrl+Shift+G G` (graph), `Ctrl+Shift+G S` (security), `Ctrl+Shift+G P` (updates), `Ctrl+Shift+G 1` (refresh tests), `Ctrl+Shift+G 2` (coverage), `Ctrl+Shift+G 0` (clear baseline).
 - **New settings**: `goCliPlus.testExplorer.enabled`, `goCliPlus.coverage.threshold.line`, `goCliPlus.coverage.threshold.branch`, `goCliPlus.securityReview.govulncheck.enabled`, `goCliPlus.securityReview.afterDownload.enabled`.
+- **CI/CD** — GitHub Actions workflows: `ci.yml` (type-check, lint, test on Ubuntu + Windows for every push/PR) and `publish.yml` (triggered by `gcp_*` tags: runs tests, packages the VSIX, creates a GitHub Release, publishes to the Visual Studio Marketplace and Open VSX).
 
 ## [1.0.0] - 2026-02-14
 
