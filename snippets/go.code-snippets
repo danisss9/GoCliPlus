@@ -1,0 +1,99 @@
+{
+  "Test function": {
+    "prefix": "gcp-test",
+    "body": [
+      "func Test${1:Name}(t *testing.T) {",
+      "\t${2:// arrange}",
+      "\t${3:// act}",
+      "\t${4:// assert}",
+      "}"
+    ],
+    "description": "Go test function"
+  },
+  "Benchmark function": {
+    "prefix": "gcp-bench",
+    "body": [
+      "func Benchmark${1:Name}(b *testing.B) {",
+      "\tfor i := 0; i < b.N; i++ {",
+      "\t\t${2:// benchmark code}",
+      "\t}",
+      "}"
+    ],
+    "description": "Go benchmark function"
+  },
+  "Main function": {
+    "prefix": "gcp-main",
+    "body": [
+      "package main",
+      "",
+      "import \"fmt\"",
+      "",
+      "func main() {",
+      "\t${1:fmt.Println(\"Hello, World!\")}",
+      "}"
+    ],
+    "description": "Go main package with main function"
+  },
+  "HTTP handler": {
+    "prefix": "gcp-handler",
+    "body": [
+      "func ${1:handlerName}(w http.ResponseWriter, r *http.Request) {",
+      "\t${2:// handle request}",
+      "\tw.WriteHeader(http.StatusOK)",
+      "\t${3:fmt.Fprintln(w, \"OK\")}",
+      "}"
+    ],
+    "description": "Go HTTP handler function"
+  },
+  "Struct with JSON tags": {
+    "prefix": "gcp-struct",
+    "body": [
+      "type ${1:Name} struct {",
+      "\t${2:Field} ${3:string} \`json:\"${4:field}\"\`",
+      "}"
+    ],
+    "description": "Go struct with JSON tags"
+  },
+  "Interface definition": {
+    "prefix": "gcp-iface",
+    "body": [
+      "type ${1:Name} interface {",
+      "\t${2:Method}(${3:params}) ${4:error}",
+      "}"
+    ],
+    "description": "Go interface definition"
+  },
+  "Error check": {
+    "prefix": "gcp-err",
+    "body": [
+      "if err != nil {",
+      "\treturn ${1:err}",
+      "}"
+    ],
+    "description": "Go error check pattern"
+  },
+  "Table-driven test": {
+    "prefix": "gcp-tdtest",
+    "body": [
+      "func Test${1:Name}(t *testing.T) {",
+      "\ttests := []struct {",
+      "\t\tname string",
+      "\t\t${2:input} ${3:string}",
+      "\t\twant ${4:string}",
+      "\t}{",
+      "\t\t{",
+      "\t\t\tname: \"${5:case1}\",",
+      "\t\t\t${2:input}: ${6:\"value\"},",
+      "\t\t\twant: ${7:\"expected\"},",
+      "\t\t},",
+      "\t}",
+      "\tfor _, tt := range tests {",
+      "\t\tt.Run(tt.name, func(t *testing.T) {",
+      "\t\t\t${8:// test logic}",
+      "\t\t})",
+      "\t}",
+      "}"
+    ],
+    "description": "Go table-driven test"
+  }
+}

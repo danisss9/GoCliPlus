@@ -1,0 +1,405 @@
+{
+  "name": "go-cli-plus",
+  "displayName": "Go CLI Plus",
+  "description": "go CLI commands, module management, build/test/debug tools for Golang projects in VS Code — a free companion to the base Go extension",
+  "icon": "assets/icon.png",
+  "repository": "https://github.com/danisss9/GoCliPlus",
+  "publisher": "danisss9",
+  "version": "1.1.0",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "recommendations": [
+    "golang.go",
+    "github.copilot",
+    "anthropic.claude-code"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "go-cli-plus.runProject",
+        "title": "Go: Run",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.debugProject",
+        "title": "Go: Debug",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.buildTarget",
+        "title": "Go: Build",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.testTarget",
+        "title": "Go: Test",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.testCurrentFile",
+        "title": "Go: Test Current File",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.formatProject",
+        "title": "Go: Format (go fmt)",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.vetProject",
+        "title": "Go: Vet",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.cleanTarget",
+        "title": "Go: Clean",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.modTidy",
+        "title": "Go: Mod Tidy",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.modDownload",
+        "title": "Go: Mod Download",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.updatePackages",
+        "title": "Go: Update Dependencies",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.showPackageUpdates",
+        "title": "Go: Package Updates",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.newModule",
+        "title": "Go: New Module (go mod init)",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.switchFile",
+        "title": "Go: Switch Source/Test File",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.checkBuildErrors",
+        "title": "Go: Check Build Errors",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.checkToolVersions",
+        "title": "Go: Check Tool Versions",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.clearTerminals",
+        "title": "Close Terminals",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.showDependencyGraph",
+        "title": "Go: Show Dependency Graph",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.reviewPackageSecurity",
+        "title": "Go: Security Scan (govulncheck)",
+        "category": "Go CLI Plus",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "go-cli-plus.refreshTests",
+        "title": "Go: Refresh Tests",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.showCoverage",
+        "title": "Go: Show Coverage",
+        "category": "Go CLI Plus"
+      },
+      {
+        "command": "go-cli-plus.clearCoverageBaseline",
+        "title": "Go: Clear Coverage Baseline",
+        "category": "Go CLI Plus"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "go-cli-plus.runProject",
+        "key": "ctrl+shift+g r",
+        "mac": "cmd+shift+g r"
+      },
+      {
+        "command": "go-cli-plus.debugProject",
+        "key": "ctrl+shift+g d",
+        "mac": "cmd+shift+g d"
+      },
+      {
+        "command": "go-cli-plus.buildTarget",
+        "key": "ctrl+shift+g b",
+        "mac": "cmd+shift+g b"
+      },
+      {
+        "command": "go-cli-plus.testTarget",
+        "key": "ctrl+shift+g t",
+        "mac": "cmd+shift+g t"
+      },
+      {
+        "command": "go-cli-plus.testCurrentFile",
+        "key": "ctrl+shift+g shift+t",
+        "mac": "cmd+shift+g shift+t"
+      },
+      {
+        "command": "go-cli-plus.formatProject",
+        "key": "ctrl+shift+g f",
+        "mac": "cmd+shift+g f"
+      },
+      {
+        "command": "go-cli-plus.vetProject",
+        "key": "ctrl+shift+g v",
+        "mac": "cmd+shift+g v"
+      },
+      {
+        "command": "go-cli-plus.cleanTarget",
+        "key": "ctrl+shift+g x",
+        "mac": "cmd+shift+g x"
+      },
+      {
+        "command": "go-cli-plus.modTidy",
+        "key": "ctrl+shift+g m",
+        "mac": "cmd+shift+g m"
+      },
+      {
+        "command": "go-cli-plus.modDownload",
+        "key": "ctrl+shift+g o",
+        "mac": "cmd+shift+g o"
+      },
+      {
+        "command": "go-cli-plus.updatePackages",
+        "key": "ctrl+shift+g u",
+        "mac": "cmd+shift+g u"
+      },
+      {
+        "command": "go-cli-plus.showPackageUpdates",
+        "key": "ctrl+shift+g p",
+        "mac": "cmd+shift+g p"
+      },
+      {
+        "command": "go-cli-plus.newModule",
+        "key": "ctrl+shift+g n",
+        "mac": "cmd+shift+g n"
+      },
+      {
+        "command": "go-cli-plus.switchFile",
+        "key": "ctrl+shift+g tab",
+        "mac": "cmd+shift+g tab"
+      },
+      {
+        "command": "go-cli-plus.checkBuildErrors",
+        "key": "ctrl+shift+g e",
+        "mac": "cmd+shift+g e"
+      },
+      {
+        "command": "go-cli-plus.checkToolVersions",
+        "key": "ctrl+shift+g k",
+        "mac": "cmd+shift+g k"
+      },
+      {
+        "command": "go-cli-plus.clearTerminals",
+        "key": "ctrl+shift+g c",
+        "mac": "cmd+shift+g c"
+      },
+      {
+        "command": "go-cli-plus.showDependencyGraph",
+        "key": "ctrl+shift+g g",
+        "mac": "cmd+shift+g g"
+      },
+      {
+        "command": "go-cli-plus.reviewPackageSecurity",
+        "key": "ctrl+shift+g s",
+        "mac": "cmd+shift+g s",
+        "when": "isWorkspaceTrusted"
+      },
+      {
+        "command": "go-cli-plus.refreshTests",
+        "key": "ctrl+shift+g 1",
+        "mac": "cmd+shift+g 1"
+      },
+      {
+        "command": "go-cli-plus.showCoverage",
+        "key": "ctrl+shift+g 2",
+        "mac": "cmd+shift+g 2"
+      },
+      {
+        "command": "go-cli-plus.clearCoverageBaseline",
+        "key": "ctrl+shift+g 0",
+        "mac": "cmd+shift+g 0"
+      }
+    ],
+    "configuration": {
+      "title": "Go CLI Plus",
+      "properties": {
+        "goCliPlus.build.flags": {
+          "type": "string",
+          "default": "",
+          "description": "Additional flags to pass to go build (e.g. '-race -v')."
+        },
+        "goCliPlus.test.flags": {
+          "type": "string",
+          "default": "",
+          "description": "Additional flags to pass to go test (e.g. '-race -cover')."
+        },
+        "goCliPlus.test.timeout": {
+          "type": "string",
+          "default": "",
+          "description": "Timeout for go test (e.g. '60s', '5m'). Passed as -timeout."
+        },
+        "goCliPlus.run.args": {
+          "type": "string",
+          "default": "",
+          "description": "Arguments to pass to the program when running (go run . <args>)."
+        },
+        "goCliPlus.format.tool": {
+          "type": "string",
+          "default": "gofmt",
+          "enum": [
+            "gofmt",
+            "goimports",
+            "gofumpt"
+          ],
+          "enumDescriptions": [
+            "Use gofmt (built-in)",
+            "Use goimports (adds/removes imports)",
+            "Use gofumpt (stricter formatting)"
+          ],
+          "description": "Tool to use for Go: Format"
+        },
+        "goCliPlus.lint.tool": {
+          "type": "string",
+          "default": "vet",
+          "enum": [
+            "vet",
+            "staticcheck",
+            "golangci-lint"
+          ],
+          "enumDescriptions": [
+            "Use go vet (built-in)",
+            "Use staticcheck",
+            "Use golangci-lint"
+          ],
+          "description": "Tool to use for linting"
+        },
+        "goCliPlus.checkToolVersions.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check that the Go toolchain is available and satisfies the go.mod 'go' directive on startup"
+        },
+        "goCliPlus.checkDependencies.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer to run 'go mod download' when go.mod changes after a git branch switch"
+        },
+        "goCliPlus.testExplorer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Populate the VS Code Testing view with tests discovered via go test (run, debug and coverage profiles)"
+        },
+        "goCliPlus.coverage.threshold.line": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Minimum aggregate line coverage (%) required by the Coverage profile. 0 disables the check; below the threshold the run is marked failed with a summary."
+        },
+        "goCliPlus.coverage.threshold.branch": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Minimum aggregate branch coverage (%) required by the Coverage profile. 0 disables the check."
+        },
+        "goCliPlus.ai.provider": {
+          "type": "string",
+          "default": "copilot",
+          "enum": [
+            "copilot",
+            "claude"
+          ],
+          "enumDescriptions": [
+            "Use GitHub Copilot for AI-powered fixes",
+            "Use Claude Code for AI-powered fixes"
+          ],
+          "description": "Choose which AI assistant to use for auto-fix functionality"
+        },
+        "goCliPlus.ai.autoFixEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show 'Auto Fix' buttons in the Build Errors webview. Requires the selected AI assistant to be installed."
+        },
+        "goCliPlus.securityReview.govulncheck.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Include live govulncheck vulnerability scanning. Requires govulncheck to be installed (go install golang.org/x/vuln/cmd/govulncheck@latest)."
+        },
+        "goCliPlus.securityReview.afterDownload.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Automatically review package security after go mod download runs. Disabled by default; manual scans remain available."
+        }
+      }
+    }
+  },
+  "snippets": [
+    {
+      "language": "go",
+      "path": "./snippets/go.code-snippets"
+    }
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.21.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/semver": "^7.8.0",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.1",
+    "eslint": "^9.39.1",
+    "npm-run-all": "^4.1.5",
+    "typescript-eslint": "^8.48.1"
+  },
+  "dependencies": {
+    "cytoscape": "^3.35.1",
+    "jsonc-parser": "^3.3.1",
+    "semver": "^7.7.4",
+    "typescript": "^5.9.3"
+  }
+}
